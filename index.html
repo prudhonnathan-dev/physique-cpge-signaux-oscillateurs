@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physique CPGE — Oscillateurs, RSF, Résonance, Filtres &amp; Fourier · Parcours Majorant</title>
+  <meta name="description" content="Cours magistral complet de Physique CPGE (Oscillateur harmonique, RSF, Résonance, Filtres linéaires, Diagrammes de Bode et Séries de Fourier), 30 exercices types concours (CCINP, Centrale, Mines-Ponts, X-ENS), 22 cartes de colle et 5 simulateurs interactifs." />
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX & Marked -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.0/marked.min.js"></script>
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="./styles.css?v=1" />
+
+  <!-- Avoid theme flash -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('phys-cpge-theme');
+      const preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && preferDark)) document.documentElement.classList.add('dark');
+    })();
+  </script>
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button id="brand-home" class="brand-btn" aria-label="Retour à l'accueil">
+        <span class="brand-mark">ω₀</span>
+        <span class="brand-name">Physique CPGE</span>
+        <span class="brand-sub">Signaux &amp; Filtres</span>
+      </button>
+
+      <nav class="primary-nav" aria-label="Sections principales">
+        <button class="nav-item active" data-view="accueil" id="nav-accueil">Accueil</button>
+        <button class="nav-item" data-view="cours" id="nav-cours">Le Cours (Ch. 1–8)</button>
+        <button class="nav-item" data-view="exercices" id="nav-exercices">30 Exos Concours</button>
+        <button class="nav-item" data-view="colle" id="nav-colle">Colle &amp; Boussole</button>
+        <button class="nav-item" data-view="lab" id="nav-lab">Laboratoire Interactif</button>
+      </nav>
+
+      <div class="header-actions">
+        <span id="header-progress" class="progress-chip" title="Chapitres et exercices validés">0/38 · 0%</span>
+        <button id="btn-theme" class="icon-btn" type="button">Mode sombre</button>
+        <a class="icon-btn" href="https://github.com/prudhonnathan-dev/physique-cpge-signaux-oscillateurs" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         VIEW 1 : ACCUEIL
+         ==================================================================== -->
+    <section id="view-accueil" class="view-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="hero-eyebrow">Physique MPSI / PCSI · Oscillateurs · RSF · Résonance · Bode · Fourier</p>
+            <h1 class="hero-title">Majorer en Physique,<br /><em>comprendre pour de vrai.</em></h1>
+            <p class="hero-lead">
+              Un vrai cours complet rédigé de zéro sur tout ton programme de signaux physiques : sens physique, démonstrations intégrales, 24 petits exercices immédiats, 30 problèmes calibrés de CCINP à X-ENS et 5 simulateurs temps réel (Oscilloscope, Fresnel, Résonance, Bode &amp; Fourier).
+            </p>
+            <div class="hero-cta-row">
+              <button class="btn-primary" data-goto="cours" data-sub="1" id="cta-start-course">
+                Commencer le cours (Ch. 1) →
+              </button>
+              <button class="btn-secondary" data-goto="exercices" data-sub="all" id="cta-start-exos">
+                Explorer les 30 Exos Concours
+              </button>
+              <button class="btn-secondary" data-goto="lab" id="cta-open-lab">
+                Ouvrir les Simulateurs
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-canvas-card">
+            <div class="hero-canvas-wrap">
+              <canvas id="hero-canvas" title="Clique pour changer de mode d'oscilloscope"></canvas>
+            </div>
+            <div class="hero-canvas-caption">
+              <span>Oscilloscope vivant (clique pour changer de mode)</span>
+              <code id="hero-mode-label">Battements · 2 modes couplés</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- Personal Progression Band -->
+        <div class="progression-band" aria-label="Suivi de progression personnelle">
+          <div>
+            <div class="prog-meta">
+              <h2 class="prog-title">Ta progression vers les concours</h2>
+              <span id="home-rank" class="prog-rank">Fondations en cours</span>
+            </div>
+            <div class="prog-track">
+              <div id="home-prog-fill" class="prog-fill"></div>
+            </div>
+            <div class="prog-stats">
+              <span>Cours maîtrisé : <strong id="stat-chapters">0 / 8</strong></span>
+              <span>Exos concours réussis : <strong id="stat-exos">0 / 30</strong></span>
+              <span>Cartes de colle : <strong id="stat-cards">0 / 22</strong></span>
+            </div>
+          </div>
+          <button class="btn-secondary" data-goto="colle" id="cta-colle-quick" style="white-space:nowrap">
+            Lancer une colle →
+          </button>
+        </div>
+
+        <!-- 4 Architectural Pathways -->
+        <div class="section-heading-row">
+          <h2 class="section-heading">Ton atelier complet de Physique</h2>
+          <p class="section-sub">Quatre espaces reliés, sauvegarde automatique locale, utilisable sur mobile et hors-ligne.</p>
+        </div>
+
+        <div class="pathway-grid">
+          <button class="pathway-card" data-goto="cours" data-sub="all" id="path-course">
+            <div>
+              <div class="pathway-num">01 · Le Cours Complet</div>
+              <h3 class="pathway-title">8 chapitres détaillés, preuves &amp; 24 petits exercices</h3>
+              <p class="pathway-desc">
+                De la loi de Hooke et du portrait de phase jusqu’aux 4 filtres du second ordre et aux séries de Fourier : chaque formule démontrée, vérifiée en homogénéité et illustrée par un exercice corrigé en 3 temps.
+              </p>
+            </div>
+            <div class="pathway-foot">
+              <span>8 chapitres · 24 petits exercices corrigés</span>
+              <span>Lire le cours →</span>
+            </div>
+          </button>
+
+          <button class="pathway-card" data-goto="exercices" data-sub="all" id="path-exos">
+            <div>
+              <div class="pathway-num">02 · Banque Concours (Niveaux 1 à 5)</div>
+              <h3 class="pathway-title">30 problèmes progressifs : CCINP, Centrale, Mines &amp; X-ENS</h3>
+              <p class="pathway-desc">
+                Sismographe, Pont de Wien, Pont de Maxwell, Effet de charge, Passe-tout, Oscillateurs couplés, Étouffeur de Frahm (Taipei 101), Échelle infinie LC, Borda, Coulomb et Redressement/Parseval.
+              </p>
+            </div>
+            <div class="pathway-foot">
+              <span>5 niveaux · Manifeste + Indices + Rédaction 20/20</span>
+              <span>S’entraîner →</span>
+            </div>
+          </button>
+
+          <button class="pathway-card" data-goto="colle" id="path-colle">
+            <div>
+              <div class="pathway-num">03 · Mode Colle &amp; Boussole</div>
+              <h3 class="pathway-title">22 cartes d’oral &amp; Boussole du physicien</h3>
+              <p class="pathway-desc">
+                Ancrer les comportements BF/HF, les conditions de résonance, les pentes de Bode, les symétries de Fourier et les 12 erreurs fatales pour ne plus perdre un seul point bête.
+              </p>
+            </div>
+            <div class="pathway-foot">
+              <span>22 flashcards · 10 réflexes immédiats</span>
+              <span>Réviser →</span>
+            </div>
+          </button>
+
+          <button class="pathway-card" data-goto="lab" id="path-lab">
+            <div>
+              <div class="pathway-num">04 · Laboratoire Interactif</div>
+              <h3 class="pathway-title">5 simulateurs temps réel : Oscilloscope, Bode &amp; Fourier</h3>
+              <p class="pathway-desc">
+                Vois le portrait de phase spiraler, la résonance U_C surgir au seuil Q = 1/√2, le saut de phase +π du réjecteur et un signal créneau se sculpter en sinusoïde ou en triangle sous tes yeux !
+              </p>
+            </div>
+            <div class="pathway-foot">
+              <span>5 simulateurs temps réel · 6 filtres canoniques</span>
+              <span>Manipuler →</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Quick Chapter Jump Grid -->
+        <div class="section-heading-row">
+          <h2 class="section-heading">Les 8 chapitres du programme</h2>
+          <p class="section-sub">Clique sur un chapitre pour l’étudier et cocher ta maîtrise.</p>
+        </div>
+        <div id="home-chapters" class="chapters-list"></div>
+
+        <!-- Professor's Note -->
+        <aside class="prof-letter">
+          <h3 class="prof-letter-title">La méthode pour exploser tes notes en Physique</h3>
+          <p>
+            Ne recopie jamais un corrigé passivement. Avant chaque exercice, écris au brouillon : <strong>1) les limites BF/HF ou cas particuliers</strong>, <strong>2) le système et le théorème choisi</strong>, <strong>3) l’homogénéité de ton expression finale</strong>. Deux chapitres travaillés proprement par semaine + trois exercices concours par séance suffisent à te propulser dans le peloton de tête.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2 : LE COURS COMPLET (8 CHAPITRES)
+         ==================================================================== -->
+    <section id="view-cours" class="view-section hidden">
+      <div class="reader-layout">
+        <aside class="sidebar-toc" aria-label="Sommaire du cours">
+          <input id="toc-search" class="toc-search" type="search" placeholder="Filtrer (ex: Fresnel, Bode, Fourier, Q)…" aria-label="Filtrer le sommaire" />
+          <div class="toc-label">Sommaire du cours</div>
+          <ul id="course-toc-list" class="toc-tree"></ul>
+        </aside>
+
+        <div>
+          <div class="reader-toolbar">
+            <div id="course-chapter-chips" class="chapter-tabs" role="tablist" aria-label="Filtrer par chapitre"></div>
+            <button id="btn-course-fold" class="icon-btn" type="button">Déplier corrections</button>
+          </div>
+          <div id="course-sheet" class="reading-sheet">
+            <div class="loading-state">Chargement du cours…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3 : 30 EXERCICES CONCOURS (NIVEAUX 1 À 5)
+         ==================================================================== -->
+    <section id="view-exercices" class="view-section hidden">
+      <div class="container">
+        <div class="exo-header">
+          <p class="hero-eyebrow">Entraînement progressif type concours</p>
+          <h2 class="exo-title">30 Problèmes Gradués — De CCINP à X-ENS</h2>
+          <p class="exo-subtitle">
+            Chaque problème masque son indice et sa correction remarquable. Cherche au moins 10 minutes avec tes vérifications d’homogénéité et limites avant d’ouvrir l’indice, puis valide <strong>Réussi</strong> une fois maîtrisé.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="level-pills" role="group" aria-label="Filtrer par niveau">
+            <button class="level-pill active" data-level="all">Tous (30)</button>
+            <button class="level-pill" data-level="manifesto">Manifeste &amp; Erreurs</button>
+            <button class="level-pill" data-level="1">Niv. 1 · Bases</button>
+            <button class="level-pill" data-level="2">Niv. 2 · CCINP</button>
+            <button class="level-pill" data-level="3">Niv. 3 · Classiques</button>
+            <button class="level-pill" data-level="4">Niv. 4 · Mines / Centrale</button>
+            <button class="level-pill" data-level="5">Niv. 5 · X-ENS</button>
+          </div>
+
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center">
+            <div class="level-pills" role="group" aria-label="Filtrer par statut">
+              <button class="level-pill active" data-status="all" style="font-size:0.76rem;padding:0.35rem 0.7rem">Tous</button>
+              <button class="level-pill" data-status="todo" style="font-size:0.76rem;padding:0.35rem 0.7rem">À faire</button>
+              <button class="level-pill" data-status="done" style="font-size:0.76rem;padding:0.35rem 0.7rem">Réussis</button>
+            </div>
+            <button id="btn-exo-fold" class="icon-btn" type="button">Déplier corrections</button>
+          </div>
+        </div>
+
+        <div id="exo-content">
+          <div class="loading-state">Chargement des 30 exercices…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 4 : MODE COLLE & BOUSSOLE
+         ==================================================================== -->
+    <section id="view-colle" class="view-section hidden">
+      <div class="container">
+        <div class="exo-header">
+          <p class="hero-eyebrow">Réflexes d’oral &amp; survie en DS</p>
+          <h2 class="exo-title">Simulateur de Colle &amp; Boussole du Physicien</h2>
+          <p class="exo-subtitle">
+            Entraîne-toi sur ces 22 questions flash issues des oraux et de tes fiches de cours, et utilise la Boussole pour choisir le bon outil dès les 30 premières secondes d’un sujet.
+          </p>
+        </div>
+
+        <div class="colle-grid">
+          <div class="flashcard-stage">
+            <div class="flash-top">
+              <span id="flash-cat" class="flash-cat">Oscillateur</span>
+              <span id="flash-counter" style="font-family:var(--font-mono)">Carte 1 / 22</span>
+            </div>
+
+            <div id="flash-face" class="flash-card-face" role="button" tabindex="0" aria-label="Révéler la réponse de la carte">
+              <div class="flash-q-label">Question de colle</div>
+              <p id="flash-question" class="flash-question"></p>
+              <div id="flash-answer" class="flash-answer hidden"></div>
+            </div>
+
+            <p id="flash-hint-click" style="font-size:0.76rem;color:var(--ink-muted);margin:0.65rem 0 0;text-align:center">
+              Clique sur la carte pour révéler la réponse du colleur
+            </p>
+
+            <div class="flash-controls">
+              <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
+                <button id="btn-card-prev" class="icon-btn" type="button">← Précédente</button>
+                <button id="btn-card-next" class="icon-btn" type="button">Suivante →</button>
+                <button id="btn-card-shuffle" class="icon-btn" type="button">Aléatoire</button>
+              </div>
+              <button id="btn-card-known" class="mastery-btn" type="button" style="padding:0.42rem 0.9rem;font-size:0.8rem">Je la connais ✓</button>
+            </div>
+          </div>
+
+          <div class="compass-panel">
+            <h3 style="font-family:var(--font-serif);font-size:1.3rem;margin:0 0 0.3rem">Boussole du Physicien</h3>
+            <p style="font-size:0.84rem;color:var(--ink-muted);margin:0 0 0.9rem">
+              Tape un mot-clé du sujet pour trouver le réflexe gagnant et le piège à éviter.
+            </p>
+            <input id="compass-search" class="toc-search" type="search" placeholder="Ex : Millman, cascade, puissance, Fourier, ressort…" aria-label="Rechercher dans la boussole" />
+            <div id="compass-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 5 : LABORATOIRE PHYSIQUE INTERACTIF (5 SIMULATEURS)
+         ==================================================================== -->
+    <section id="view-lab" class="view-section hidden">
+      <div class="container">
+        <div class="exo-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem">
+          <div>
+            <p class="hero-eyebrow">Expérimentation virtuelle temps réel</p>
+            <h2 class="exo-title">Laboratoire de Physique Interactif</h2>
+            <p class="exo-subtitle">
+              Manipule les paramètres (<em>Q</em>, <em>σ</em>, <em>ω/ω₀</em>, <em>f<sub>c</sub>/f<sub>1</sub></em>) pour ancrer définitivement l’intuition physique des oscillateurs, de Fresnel, des résonances, de Bode et de Fourier.
+            </p>
+          </div>
+          <button id="lab-reset" class="icon-btn" type="button">Réinitialiser</button>
+        </div>
+
+        <div class="lab-tabs" role="tablist" aria-label="Simulateurs de physique">
+          <button class="lab-tab active" data-tab="0">1. Oscillateur &amp; Portrait de phase</button>
+          <button class="lab-tab" data-tab="1">2. Fresnel &amp; RLC série</button>
+          <button class="lab-tab" data-tab="2">3. Résonances (I, U_C, U_L)</button>
+          <button class="lab-tab" data-tab="3">4. Diagrammes de Bode (6 filtres)</button>
+          <button class="lab-tab" data-tab="4">5. Fourier &amp; Filtrage spectral</button>
+        </div>
+
+        <div class="lab-grid">
+          <div class="lab-canvas-box">
+            <div class="lab-canvas-inner">
+              <canvas id="phys-canvas"></canvas>
+            </div>
+            <p id="lab-hint" class="lab-hint"></p>
+          </div>
+
+          <div class="lab-side">
+            <div class="lab-card">
+              <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.7rem">Paramètres &amp; Préréglages</div>
+              <div id="lab-controls"></div>
+            </div>
+
+            <div class="lab-card">
+              <div class="lab-card-head">
+                <h3 id="lab-title" class="lab-card-title"></h3>
+                <span id="lab-badge" class="lab-status"></span>
+              </div>
+              <div id="lab-readout" class="lab-readout"></div>
+              <div id="lab-note" class="lab-note"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Physique CPGE — Signaux, Oscillateurs &amp; Filtrage · Atelier conçu pour majorer aux concours ·
+    <a href="https://github.com/prudhonnathan-dev/physique-cpge-signaux-oscillateurs" target="_blank" rel="noopener">Dépôt GitHub</a>
+  </footer>
+
+  <script defer src="./content.js?v=1"></script>
+  <script defer src="./lab.js?v=1"></script>
+  <script defer src="./app.js?v=1"></script>
+</body>
+</html>

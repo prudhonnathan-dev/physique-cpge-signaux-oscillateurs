@@ -1,2 +1,28 @@
-# physique-cpge-signaux-oscillateurs
-Site web éditorial complet de Physique CPGE (MPSI/PCSI) : Oscillateur harmonique, RSF &amp; Résonance, Filtres linéaires, Bode &amp; Fourier — Cours complet, 30 exercices types concours (CCINP à X-ENS), simulateur de colle et 5 laboratoires interactifs.
+# Physique CPGE — Oscillateurs, RSF, Résonance, Filtres & Fourier
+
+Site web éditorial complet pour maîtriser le bloc **Signaux Physiques** de CPGE (MPSI / PCSI) et préparer efficacement les concours **CCINP, CentraleSupélec, Mines-Ponts et X-ENS**.
+
+## Ouvrir le site en 1 clic
+
+**[https://prudhonnathan-dev.github.io/physique-cpge-signaux-oscillateurs/](https://prudhonnathan-dev.github.io/physique-cpge-signaux-oscillateurs/)**
+
+---
+
+## Contenu du site
+
+- **Accueil & Suivi de progression** — Oscilloscope animé (battements, Lissajous, spirale de phase), accès direct aux 8 chapitres et suivi sauvegardé dans le navigateur (`localStorage`).
+- **Le Cours Complet (8 chapitres + 24 petits exercices)** — Oscillateur harmonique (horizontal, vertical, pendule, LC), Énergétique / portrait de phase / amortissement, Dipôles linéaires en RSF & Fresnel, Millman / Thévenin–Norton / Puissance & Adaptation, Résonances d'intensité et de tension, Diagrammes de Bode & 1er ordre, les 4 filtres du 2nd ordre (Passe-bas, Passe-haut, Passe-bande, Réjecteur/Notch), et Séries de Fourier / Parseval / Filtrage spectral.
+- **30 Problèmes Type Concours (Niveaux 1 à 5)** — Du socle fondamental jusqu'aux classiques Mines-Ponts, CentraleSupélec et X-ENS (Sismographe/Accéléromètre, Pont de Wien, Pont de Maxwell, Effet de charge, Passe-tout, Modèle de Lorentz, Oscillateurs couplés & battements, Étouffeur de Frahm, Échelle infinie LC, Formule de Borda, Frottement solide de Coulomb, Redressement double alternance & Parseval).
+- **Simulateur de Colle & Boussole** — 22 flashcards d'oral (questions de cours & pièges fatals) + Boussole du Physicien recherchable.
+- **Laboratoire de Physique Interactif** — 5 simulateurs temps réel en HTML5 Canvas : Oscillateur & Portrait de phase, Fresnel & RLC série, Courbes de résonance ($I, U_C, U_L$), Traceur de Bode (6 filtres canoniques, courbes exactes + asymptotes), et Synthèse de Fourier & Filtrage spectral.
+
+## Structure du dépôt
+
+```text
+├── index.html   # Structure HTML5 (5 vues intégrées)
+├── styles.css   # Design éditorial Émeraude Viridien & Cuivre / Oscilloscope de Nuit
+├── content.js   # Cours complet (8 ch.) + 30 exercices concours embarqués (0 ms, hors-ligne)
+├── app.js       # Moteur KaTeX/Markdown, filtres concours, progression & flashcards
+├── lab.js       # 5 simulateurs de physique temps réel (Canvas HiDPI)
+└── .nojekyll    # Déploiement direct GitHub Pages
+```
