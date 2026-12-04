@@ -799,3 +799,41 @@ html.dark .lab-mini-btn.active { color: #0c1615; }
 
 .site-footer { border-top: 1px solid var(--hairline); padding: 2rem 1.25rem; text-align: center; font-size: 0.82rem; color: var(--ink-muted); }
 .loading-state { text-align: center; padding: 3.5rem 1rem; color: var(--ink-muted); font-size: 0.92rem; }
+
+/* ==========================================================================
+   Schémas Techniques SVG (Norme IEC / Concours CPGE)
+   ========================================================================== */
+.phys-figure {
+  margin: 1.15rem auto 1.35rem;
+  max-width: 560px;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem 0.7rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.phys-figure-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.phys-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.phys-figcaption {
+  margin-top: 0.55rem;
+  padding-top: 0.48rem;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--ink-muted);
+  text-align: center;
+  line-height: 1.4;
+}

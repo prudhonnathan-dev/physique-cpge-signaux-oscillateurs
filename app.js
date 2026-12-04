@@ -120,10 +120,14 @@
     });
   }
 
-  // --- Bulletproof Markdown + KaTeX Renderer ---
+  // --- Bulletproof Markdown + KaTeX + SVG Diagrams Renderer ---
   function renderMd(md) {
-    const blocks = [], inlines = [], codes = [];
-    let safe = md.replace(/\$\$([\s\S]*?)\$\$/g, (_, tex) => {
+    const blocks = [], inlines = [], codes = [], diagrams = [];
+    let safe = md.replace(/^:::diagram\[([a-z0-9-]+)(?:\|([^\]]+))?\]:::\s*$/gm, (_, id, cap) => {
+      diagrams.push({ id, cap: cap || '' });
+      return `\n\n@@DIAGRAM_${diagrams.length - 1}@@\n\n`;
+    });
+    safe = safe.replace(/\$\$([\s\S]*?)\$\$/g, (_, tex) => {
       blocks.push(tex.replace(/^\s*>\s?/gm, '').trim());
       return `@@MATHBLOCK_${blocks.length - 1}@@`;
     });
@@ -140,6 +144,10 @@
     marked.setOptions({ gfm: true, breaks: false });
     let html = marked.parse(safe);
 
+    html = html.replace(/<p>\s*@@DIAGRAM_(\d+)@@\s*<\/p>|@@DIAGRAM_(\d+)@@/g, (_, i1, i2) => {
+      const d = diagrams[Number(i1 !== undefined ? i1 : i2)];
+      return window.PhysicsDiagrams ? window.PhysicsDiagrams.render(d.id, d.cap) : '';
+    });
     html = html.replace(/<p>\s*@@MATHBLOCK_(\d+)@@\s*<\/p>|@@MATHBLOCK_(\d+)@@/g, (_, i1, i2) => {
       const tex = blocks[Number(i1 !== undefined ? i1 : i2)];
       return katex.renderToString(tex, { displayMode: true, throwOnError: false });
